@@ -1,3 +1,5 @@
+from typing import List
+
 
 def get_initial_state(config: List[List[str]], quantity: int) -> List[List[bool]]:
     """
@@ -51,6 +53,9 @@ def get_neigbor_count(grid: List[List[bool]], x: int, y: int, quantity: int) -> 
     count = 0
     for i in range(x - 1, x + 2):
         for j in range(y - 1, y + 2):
+            # Skip the cell itself, only count neighbors
+            if i == x and j == y:
+                continue
             if is_live(grid, i, j, quantity):
                 count += 1
     return count
@@ -81,6 +86,8 @@ def is_live(grid: List[List[bool]], x: int, y: int, quantity: int) -> bool:
     if is_within_bounds(x, quantity) and is_within_bounds(y, quantity):
         # Return whether the specified cell is alive
         return grid[y][x]
+    # Return False if the cell is out of bounds
+    return False
 
 
 def is_within_bounds(index: int, quantity: int) -> bool:
@@ -130,51 +137,3 @@ def compute_new_state(old_grid: List[List[bool]], quantity: int) -> List[List[bo
             row.append(cell)
         grid.append(row)
     return grid
-
-
-def is_live(grid: List[List[bool]], x: int, y: int, quantity: int) -> bool:
-    """
-    Returns a boolean indicating whether the specified cell is alive in the game grid.
-
-    Parameters:
-    -----------
-    grid: List[List[bool]]
-        The game grid, represented as a 2D list of booleans.
-    x: int
-        The x-coordinate of the cell.
-    y: int
-        The y-coordinate of the cell.
-    quantity: int
-        The number of rows and columns in the game grid.
-
-    Returns:
-    --------
-    is_live: bool
-        A boolean indicating whether the specified cell is alive (True) or dead (False).
-
-    """
-    # Check if the specified cell is within bounds of the game grid
-    if is_within_bounds(x, quantity) and is_within_bounds(y, quantity):
-        # Return whether the specified cell is alive
-        return grid[y][x]
-
-
-def is_within_bounds(index: int, quantity: int) -> bool:
-    """
-    Returns a boolean indicating whether the specified index is within the bounds of the game grid.
-
-    Parameters:
-    -----------
-    index: int
-        The index to be checked.
-    quantity: int
-        The number of rows and columns in the game grid.
-
-    Returns:
-    --------
-    is_within_bounds: bool
-        A boolean indicating whether the specified index is within the bounds of the game grid (True) or not (False).
-
-    """
-    # Check if the specified index is within the bounds of the game grid
-    return 0 <= index < quantity

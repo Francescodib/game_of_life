@@ -1,4 +1,5 @@
 import pygame
+from typing import List
 from state import get_initial_state, compute_new_state
 
 
